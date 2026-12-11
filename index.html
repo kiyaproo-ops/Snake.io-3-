@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>Snake Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- connection status (always visible) -->
+<div id="net" class="net"><span id="netdot" class="dot"></span><span id="nettext"></span></div>
+<button id="langBtn" class="lang" type="button">فارسی</button>
+<div id="toast" class="toast"></div>
+
+<!-- HOME -->
+<section id="home" class="screen active">
+  <div class="card">
+    <h1 data-i18n="title"></h1>
+    <p class="sub" data-i18n="tagline"></p>
+    <button id="btnCreate" class="btn primary" type="button" data-i18n="create"></button>
+    <button id="btnJoin" class="btn" type="button" data-i18n="join"></button>
+    <div id="homeMsg" class="msg"></div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="joinScr" class="screen">
+  <div class="card">
+    <h2 data-i18n="join"></h2>
+    <p class="sub" data-i18n="enterCode"></p>
+    <input id="codeInput" class="codeinput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000" dir="ltr">
+    <button id="btnDoJoin" class="btn primary" type="button" data-i18n="joinBtn"></button>
+    <button id="btnJoinBack" class="btn ghost" type="button" data-i18n="back"></button>
+    <div id="joinMsg" class="msg err"></div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="screen">
+  <div class="card">
+    <div class="sub" data-i18n="roomCode"></div>
+    <div class="codebox">
+      <span id="roomCodeText" dir="ltr">----</span>
+      <button id="btnCopy" class="btn small" type="button" data-i18n="copy"></button>
+    </div>
+    <div class="sub"><span data-i18n="players"></span> <span id="playerCount" dir="ltr"></span></div>
+    <ul id="playerList" class="plist"></ul>
+    <input id="nameInput" class="nameinput" maxlength="14" autocomplete="off" data-i18n-ph="yourName">
+    <button id="btnStart" class="btn primary hidden" type="button" data-i18n="start"></button>
+    <div id="lobbyWait" class="sub hidden" data-i18n="waitHost"></div>
+    <button id="btnLeaveLobby" class="btn ghost" type="button" data-i18n="leave"></button>
+  </div>
+</section>
+
+<!-- GAME OVER -->
+<section id="dead" class="screen overlay">
+  <div class="card">
+    <h2 data-i18n="gameOver"></h2>
+    <p class="sub"><span data-i18n="finalScore"></span>: <b id="deadScore">0</b></p>
+    <p class="sub" id="deadReason"></p>
+    <button id="btnRespawn" class="btn primary" type="button" data-i18n="respawn"></button>
+    <button id="btnLeaveDead" class="btn ghost" type="button" data-i18n="leave"></button>
+  </div>
+</section>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="scorebox">
+    <div><span data-i18n="score"></span>: <b id="scoreVal">0</b></div>
+    <div><span data-i18n="length"></span>: <b id="lenVal">0</b></div>
+  </div>
+  <canvas id="minimap" width="120" height="120"></canvas>
+  <div id="lb">
+    <div class="lbtitle" data-i18n="leaderboard"></div>
+    <ol id="lbList"></ol>
+  </div>
+  <button id="btnLeaveGame" class="btn small ghost" type="button" data-i18n="leave"></button>
+  <div id="hint"></div>
+  <button id="boostBtn" class="boost" type="button"><span data-i18n="boost"></span></button>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+<script src="network.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
